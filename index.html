@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tides Information</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-water"></i> Tides Information</h1>
+            <div class="current-time" id="currentTime"></div>
+        </header>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Finding your nearest coast...</p>
+        </div>
+
+        <div class="main-content" id="mainContent" style="display: none;">
+            <div class="location-info">
+                <h2 id="coastName">Loading...</h2>
+                <p id="coastLocation">Getting location...</p>
+                <button id="refreshLocation" class="btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Refresh Location
+                </button>
+                <button id="clearStorage" class="btn-secondary">
+                    <i class="fas fa-trash"></i> Clear Saved Location
+                </button>
+            </div>
+
+            <div class="tide-info">
+                <div class="tide-card high-tide">
+                    <div class="tide-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="tide-details">
+                        <h3>Next High Tide</h3>
+                        <div class="tide-time" id="highTideTime">--:--</div>
+                        <div class="tide-height" id="highTideHeight">-- ft</div>
+                        <div class="countdown" id="highTideCountdown">--</div>
+                    </div>
+                </div>
+
+                <div class="tide-card low-tide">
+                    <div class="tide-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="tide-details">
+                        <h3>Next Low Tide</h3>
+                        <div class="tide-time" id="lowTideTime">--:--</div>
+                        <div class="tide-height" id="lowTideHeight">-- ft</div>
+                        <div class="countdown" id="lowTideCountdown">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tide-timeline" id="tideTimeline">
+                <h3>24-Hour Tide Timeline</h3>
+                <div class="timeline-container">
+                    <canvas id="tideChart" width="800" height="200"></canvas>
+                </div>
+            </div>
+
+            <div class="novel-features">
+                <div class="feature-card">
+                    <h3><i class="fas fa-fish"></i> Best Fishing Times</h3>
+                    <div id="fishingTimes">
+                        <p>Calculating optimal fishing windows...</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Tide Alerts</h3>
+                    <div class="alert-controls">
+                        <label>
+                            <input type="checkbox" id="enableAlerts"> Enable notifications
+                        </label>
+                        <select id="alertTime">
+                            <option value="15">15 minutes before</option>
+                            <option value="30">30 minutes before</option>
+                            <option value="60">1 hour before</option>
+                        </select>
+                    </div>
+                    <div id="alertStatus"></div>
+                </div>
+
+                <div class="feature-card">
+                    <h3><i class="fas fa-sun"></i> Weather & Conditions</h3>
+                    <div id="weatherInfo">
+                        <p>Loading weather data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <h3><i class="fas fa-map-marker-alt"></i> Coast Location</h3>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMessage">Something went wrong. Please try again.</p>
+            <button id="retryBtn" class="btn-primary">Retry</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
