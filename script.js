@@ -42,8 +42,9 @@ class TidesApp {
             this.displayTideInfo();
             this.calculateFishingTimes();
             this.drawTideChart();
-            this.initMap();
             this.showMainContent();
+            // Initialize map after content is shown
+            setTimeout(() => this.initMap(), 200);
         } catch (error) {
             console.error('Error:', error);
             this.showError(error.message);
@@ -305,25 +306,53 @@ class TidesApp {
     }
 
     initMap() {
-        if (this.map) {
-            this.map.remove();
-        }
+        try {
+            if (this.map) {
+                this.map.remove();
+            }
 
-        this.map = L.map('map').setView([this.nearestCoast.lat, this.nearestCoast.lng], 10);
-        
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors'
-        }).addTo(this.map);
+            // Ensure map container exists and is visible
+            const mapContainer = document.getElementById('map');
+            if (!mapContainer) {
+                console.error('Map container not found');
+                return;
+            }
 
-        L.marker([this.nearestCoast.lat, this.nearestCoast.lng])
-            .addTo(this.map)
-            .bindPopup(`<b>${this.nearestCoast.name}</b><br>Nearest tide station`)
-            .openPopup();
+            // Initialize map with proper options
+            this.map = L.map('map', {
+                center: [this.nearestCoast.lat, this.nearestCoast.lng],
+                zoom: 10,
+                zoomControl: true,
+                attributionControl: true
+            });
+            
+            // Add tile layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(this.map);
 
-        if (this.userLocation) {
-            L.marker([this.userLocation.lat, this.userLocation.lng])
+            // Add coast marker
+            L.marker([this.nearestCoast.lat, this.nearestCoast.lng])
                 .addTo(this.map)
-                .bindPopup('Your location');
+                .bindPopup(`<b>${this.nearestCoast.name}</b><br>Nearest tide station`)
+                .openPopup();
+
+            // Add user location marker if available
+            if (this.userLocation) {
+                L.marker([this.userLocation.lat, this.userLocation.lng])
+                    .addTo(this.map)
+                    .bindPopup('Your location');
+            }
+
+            // Force map to resize after initialization
+            setTimeout(() => {
+                this.map.invalidateSize();
+            }, 100);
+
+        } catch (error) {
+            console.error('Error initializing map:', error);
+            document.getElementById('map').innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">Map could not be loaded. Please refresh the page.</p>';
         }
     }
 
